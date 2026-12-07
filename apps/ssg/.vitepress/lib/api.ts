@@ -96,6 +96,42 @@ export async function fetchFeaturedPackages(
   return Array.isArray(data) ? (data as PackageSummary[]) : []
 }
 
+export interface PackageDetail extends PackageSummary {
+  Description?: string
+  Files?: Array<{
+    ID: number
+    Platform: string
+    Version: string
+    Size: string
+    FetchURL?: string
+  }> | null
+}
+
+export class ApiNotFoundError extends Error {
+  constructor(message = 'Not found') {
+    super(message)
+    this.name = 'ApiNotFoundError'
+  }
+}
+
+export async function fetchPackageById(
+  id: number,
+  signal?: AbortSignal,
+): Promise<PackageDetail> {
+  const url = `${ENV.apiRootUrl}/packages/${id}`
+  const res = await fetch(url, {
+    signal,
+    headers: { Accept: 'application/json' },
+  })
+  if (res.status === 404) {
+    throw new ApiNotFoundError()
+  }
+  if (!res.ok) {
+    throw new Error(`Failed to fetch package: ${res.status}`)
+  }
+  return (await res.json()) as PackageDetail
+}
+
 export interface WikiDocResult {
   html: string
   sourceUrl: string
