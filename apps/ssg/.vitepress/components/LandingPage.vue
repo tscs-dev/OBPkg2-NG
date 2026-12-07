@@ -16,6 +16,7 @@ import {
   getPackageCreatorName,
   type PackageSummary,
 } from '../lib/api'
+import { parseTemplate } from '../lib/i18nTemplate'
 import { Button } from './ui/button'
 import { Separator } from './ui/separator'
 import { Skeleton } from './ui/skeleton'
@@ -327,22 +328,21 @@ onBeforeUnmount(() => {
                   {{ t.landing.licenseHeading }}
                 </h2>
                 <p class="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  {{ t.landing.licenseSoftwarePrefix }}
-                  <a
-                    :href="gplPath"
-                    class="text-primary hover:underline underline-offset-4"
-                  >
-                    {{ t.landing.licenseGplLink }}
-                  </a>
-                  {{ t.landing.licenseSoftwareMid }}
-                  <a
-                    href="https://github.com/tscs-dev/BCSClientAndroid"
-                    target="_blank"
-                    rel="noopener"
-                    class="text-primary hover:underline underline-offset-4"
-                  >
-                    {{ t.landing.licenseGithubLink }}
-                  </a>{{ t.landing.licenseSoftwareSuffix }}
+                  <template v-for="(seg, i) in parseTemplate(t.landing.licenseSoftware)" :key="i">
+                    <a
+                      v-if="seg.type === 'gplLink'"
+                      :href="gplPath"
+                      class="text-primary hover:underline underline-offset-4"
+                    >{{ t.landing.licenseGplLink }}</a>
+                    <a
+                      v-else-if="seg.type === 'githubLink'"
+                      href="https://github.com/tscs-dev/BCSClientAndroid"
+                      target="_blank"
+                      rel="noopener"
+                      class="text-primary hover:underline underline-offset-4"
+                    >{{ t.landing.licenseGithubLink }}</a>
+                    <template v-else>{{ seg.text }}</template>
+                  </template>
                 </p>
                 <p class="mt-2 text-sm text-muted-foreground leading-relaxed">
                   {{ t.landing.licenseContentNotice }}

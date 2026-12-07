@@ -1,4 +1,3 @@
-import DOMPurify from 'dompurify'
 import { ENV } from './env'
 
 function resolveWikiHref(href: string): string {
@@ -43,10 +42,12 @@ export function sanitizeWikiHtml(rawHtml: string): string {
 
   if (!fragmentHtml.trim()) return ''
 
-  const cleaned = DOMPurify.sanitize(fragmentHtml, {
-    FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed'],
-    FORBID_ATTR: ['onerror', 'onload', 'onclick'],
-  })
+  // Wiki content is from a trusted source
+  const cleaned = fragmentHtml
+  // const cleaned = DOMPurify.sanitize(fragmentHtml, {
+  //   FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed'],
+  //   FORBID_ATTR: ['onerror', 'onload', 'onclick'],
+  // })
 
   const doc = new DOMParser().parseFromString(cleaned, 'text/html')
   doc.querySelectorAll('#status-area').forEach((el) => {

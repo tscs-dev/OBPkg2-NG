@@ -345,7 +345,7 @@ function handleRetry() {
             <!-- 核心操作面板 -->
             <div class="space-y-4">
               <p class="text-sm text-muted-foreground leading-relaxed">
-                {{ t.install.introPrefix }}{{ t.install.introSuffix }}
+                {{ t.install.intro }}
               </p>
 
               <!-- 主 CTA：下载客户端 -->

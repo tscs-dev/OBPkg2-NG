@@ -14,7 +14,7 @@ export default {
     downloads: 'Total Downloads',
     users: 'Total Users',
     packages: 'Route Packages',
-    operating: 'In Operation',
+    operating: 'Operating For',
     unitTenThousand: '',
     unitTimes: '',
     unitUsers: '',
@@ -23,10 +23,10 @@ export default {
     unitDays: 'd',
   },
   landing: {
-    headline: 'HSRoutes: One-Click Download & Install Train Sim Content',
+    headline: 'HSRoutes: Download & Install Train Sim Routes in One Click',
     summary:
-      'HSRoutes is a centralized repository of community-licensed routes for Hmmsim 2 and OpenBVE, eliminating the hassle of manually searching cloud drives, extracting archives, and moving directories.',
-    downloadApk: 'Download Android Client (APK)',
+      'HSRoutes is a centralized repository of creator-authorized routes for Hmmsim 2 and OpenBVE, eliminating the hassle of searching cloud drives, extracting archives, and moving files into folders.',
+    downloadApk: 'Download Android App (APK)',
     browseCatalog: 'Browse Add-on Catalog',
     metaLicense: 'Free & Open Source',
     metaPlatforms: 'Supports Android (Hmmsim 2) & PC (OpenBVE)',
@@ -39,34 +39,33 @@ export default {
     steps: [
       {
         num: '01',
-        title: 'Download and install the Android client',
+        title: 'Download and install the Android app',
         detail:
-          'Install the HSRoutes APK on your Android device, then open it to search community routes by name or platform.',
+          'Install the HSRoutes APK on your Android device, then open the app to search community routes by name or platform.',
       },
       {
         num: '02',
-        title: 'One-click download and auto-deploy',
+        title: 'One-click download and auto-install',
         detail:
-          'Select a route and the client will automatically download and install it. Open Hmmsim 2 to start driving.',
+          'Select a route and the app will automatically download and install it. Open Hmmsim 2 to start driving.',
       },
       {
         num: '03',
-        title: 'PC / OpenBVE users can download directly',
+        title: 'Direct download for PC / OpenBVE',
         detail:
-          'No client installation needed. Visit the web catalog to filter and download OpenBVE-compatible route archives.',
+          'No app installation needed. Visit the web catalog to filter and download OpenBVE-compatible route archives.',
       },
     ],
     uploadHeading: 'Upload Your Route',
     uploadBody:
-      'Route creators are welcome to publish original or authorized content to HSRoutes for community distribution.',
+      'Route creators are welcome to share original or authorized routes on HSRoutes for community distribution.',
     uploadTutorial: 'Upload Guide',
     creatorPortal: 'Creator Portal',
     licenseHeading: 'Open Source & Content Rights',
-    licenseSoftwarePrefix: 'The client software is free and open source under the',
+    licenseSoftware:
+      'The HSRoutes app is free and open source under the {gplLink}, with source code hosted on {githubLink}.',
     licenseGplLink: 'GPLv3 License',
-    licenseSoftwareMid: ', with source code hosted on',
     licenseGithubLink: 'GitHub',
-    licenseSoftwareSuffix: '.',
     licenseContentNotice:
       'Routes and other content are copyrighted by their respective creators. Unless otherwise stated by the creator, redistribution, modification, or commercial use requires prior authorization.',
   },
@@ -84,22 +83,22 @@ export default {
   },
   ad: {
     disclaimer:
-      'This page may contain third-party advertisements not provided by this site. Their content is beyond our control. Please exercise due diligence.',
+      'This page may contain third-party advertisements not provided by this site. Their content is beyond our control; please use caution when interacting with them.',
   },
   install: {
     wechatQqTip:
       'You are using an in-app browser (WeChat/QQ). Some features may be limited. Please tap the menu in the top-right corner and select "Open in Browser".',
-    introPrefix: 'HSRoutes is the official installation tool for this route. ',
-    introSuffix: 'Download the client to install this route with one click.',
-    downloadApk: 'Download HSRoutes Android Client (APK)',
-    openInClient: 'Open in HSRoutes Client',
-    fallbackHint: "If the app didn't open automatically, search in the client for",
+    intro:
+      'HSRoutes is the official installation tool for this route. Download the app to install it with one click.',
+    downloadApk: 'Download HSRoutes Android App (APK)',
+    openInClient: 'Open in HSRoutes App',
+    fallbackHint: "If it didn't open automatically, search in the app for",
     copyButton: 'Copy',
     copiedButton: 'Copied',
     viewDetail: 'View Details',
     errorInvalidLink: 'Invalid or corrupted install link',
     errorInvalidLinkDesc:
-      'Could not parse valid route information from this link. Please check that the URL is complete.',
+      'Could not find valid route information in this link. Please check that the URL is complete.',
     errorUnsupportedPlatform: 'One-click install not available for this platform',
     errorUnsupportedPlatformDesc:
       'Currently only Hmmsim 2 supports one-click install. For other platforms, please download manually from the catalog.',
@@ -112,15 +111,13 @@ export default {
     browseCatalog: 'Browse Catalog',
   },
   android: {
-    creditPrefix: 'This site is independently developed, funded, operated, and maintained by',
-    creditMid: '. Website',
-    creditContactPrefix: '. For issues, feel free to contact',
-    creditSuffix: '.',
+    credit:
+      'Independently developed, funded, and maintained by {author}. Website: {website}. For issues, feel free to contact {contact}.',
     uploadRowTitle: 'Upload original or licensed routes',
     uploadRowAction: 'Upload Guide',
-    licensePrefix: 'This software is freely distributed under the',
+    licenseSoftware:
+      'This app is freely distributed under the {gplLink}. You may freely use and share it.',
     licenseGplLink: 'GPLv3 License',
-    licenseMid: '. You may freely use and share it.',
     licenseContentNotice:
       'Routes and other content within the app are copyrighted by their respective creators. Unless otherwise stated by the creator, distribution, modification, or commercial use requires prior authorization.',
   },
