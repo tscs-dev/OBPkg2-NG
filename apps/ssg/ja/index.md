@@ -1,22 +1,12 @@
 ---
-layout: home
-
-hero:
-  name: "HSRoutes"
-  tagline: HSRoutesは、列車シミュレーションコミュニティのクリエイターとユーザーに包括的で使いやすいオンラインコンテンツプラットフォームを提供します。
-  actions:
-    - theme: brand
-      text: アドオン一覧
-      link: javascript:void(0)
-    - theme: alt
-      text: このサイトについて
-      link: javascript:void(0)
-
-features:
-  - title: 機能 A
-    details: プレースホルダーテキスト。後で実際のコンテンツに置き換えます
-  - title: 機能 B
-    details: プレースホルダーテキスト。後で実際のコンテンツに置き換えます
-  - title: 機能 C
-    details: プレースホルダーテキスト。後で実際のコンテンツに置き換えます
+layout: page
+title: HSRoutes
+titleTemplate: false
+description: HSRoutes（Hmmsim ルートライブラリ）は、コミュニティが公開する Hmmsim 2 および OpenBVE 対応の路線を一元的に収録し、Android ワンクリックインストールと Web カタログを提供します。
 ---
+
+<script setup>
+import LandingPage from '../.vitepress/components/LandingPage.vue'
+</script>
+
+<LandingPage />

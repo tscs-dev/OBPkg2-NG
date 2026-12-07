@@ -6,7 +6,7 @@ import ko from './ko'
 
 export type SiteMessages = typeof zhCN
 
-function withFallback(partial: { brand: SiteMessages['brand']; nav: SiteMessages['nav'] }): SiteMessages {
+function withFallback(partial: Partial<SiteMessages>): SiteMessages {
   return {
     ...zhCN,
     ...partial,
