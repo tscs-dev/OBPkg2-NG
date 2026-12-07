@@ -13,7 +13,7 @@ export default {
   stats: {
     downloads: '累计提供下载',
     users: '累计用户',
-    packages: '收录线路包',
+    packages: '收录作品',
     operating: '持续运行',
     unitTenThousand: '万次',
     unitTimes: '次',
@@ -25,36 +25,36 @@ export default {
   landing: {
     headline: '线路库：一键下载并安装模拟列车作品',
     summary:
-      'HSRoutes（Hmmsim 线路库）集中收录社区授权的 Hmmsim 2 与 OpenBVE 线路资源，省去手动检索网盘、解压与整理目录的繁琐流程。',
+      'HSRoutes（Hmmsim 线路库）集中收录社区授权的 Hmmsim 2 与 OpenBVE 作品资源，省去手动检索网盘、解压与整理目录的繁琐流程。',
     downloadApk: '下载 Android App (APK)',
     browseCatalog: '浏览网页作品目录',
     metaLicense: '免费、开源',
     metaPlatforms: '支持 Android (Hmmsim 2) 与 PC (OpenBVE)',
     badgeTitle: '最新版本',
-    recentHeading: '近期更新线路',
-    viewAllPackages: '查看全部线路',
-    recentFallback: '暂时无法加载近期线路，可直接前往网页作品目录浏览全部资源。',
+    recentHeading: '近期更新作品',
+    viewAllPackages: '查看全部作品',
+    recentFallback: '暂时无法加载近期作品，可直接前往网页作品目录浏览全部资源。',
     quickStartHeading: '快速上手',
     steps: [
       {
         num: '01',
         title: '下载并安装 Android App',
-        detail: '在 Android 设备安装 HSRoutes APK，打开后即可按名称或平台检索社区线路。',
+        detail: '在 Android 设备安装 HSRoutes APK，打开后即可按名称或平台检索社区作品。',
       },
       {
         num: '02',
         title: '一键下载与自动安装',
-        detail: '选择线路后 App 会自动下载并安装，随后打开 Hmmsim 2 即可驾驶。',
+        detail: '选择作品后 App 会自动下载并安装，随后打开 Hmmsim 2 即可驾驶。',
       },
       {
         num: '03',
         title: 'PC / OpenBVE 用户可直接下载',
-        detail: '无需安装 App，直接前往网页作品目录筛选并下载适配 OpenBVE 的线路压缩包。',
+        detail: '无需安装 App，直接前往网页作品目录筛选并下载适配 OpenBVE 的作品压缩文件。',
       },
     ],
-    uploadHeading: '上传你的线路作品',
+    uploadHeading: '上传你的作品',
     uploadBody:
-      '欢迎线路作者将原创或获授权转载的作品发布至 HSRoutes，由平台向社区玩家统一分发。',
+      '欢迎创作者将原创或获授权转载的作品发布至 HSRoutes，由平台向社区玩家统一分发。',
     uploadTutorial: '阅读上传教程',
     creatorPortal: '前往创作者后台',
     licenseHeading: '开源协议与资源版权',
@@ -62,7 +62,7 @@ export default {
     licenseGplLink: 'GPLv3 协议',
     licenseGithubLink: 'GitHub',
     licenseContentNotice:
-      '站内提供的线路及各类资源版权归其原作者所有。除非原作者另有说明，如需二次分发、修改或用于商业用途，请先联系原作者获取授权。',
+      '站内提供的作品及各类资源版权归其原作者所有。除非原作者另有说明，如需二次分发、修改或用于商业用途，请先联系原作者获取授权。',
   },
   footer: {
     credit: 'HSRoutes 由 Zbx1425 开发与维护',
@@ -81,7 +81,7 @@ export default {
   },
   install: {
     wechatQqTip: '当前为微信/QQ 内置浏览器，部分功能受限。请点击右上角菜单，选择「在浏览器中打开」以正常使用。',
-    intro: 'HSRoutes 线路库是该线路的官方安装工具，下载 App 即可一键安装本线路。',
+    intro: 'HSRoutes 线路库是该作品的推荐安装工具，下载 App 即可一键安装本作品。',
     downloadApk: '下载 HSRoutes Android App (APK)',
     openInClient: '在 HSRoutes App 中打开',
     fallbackHint: '若未自动跳转，请在 App 内搜索',
@@ -89,12 +89,12 @@ export default {
     copiedButton: '已复制',
     viewDetail: '查看详情',
     errorInvalidLink: '安装链接无效或已损坏',
-    errorInvalidLinkDesc: '无法从链接中解析出有效的线路信息，请检查链接是否完整。',
+    errorInvalidLinkDesc: '无法从链接中解析出有效的作品信息，请检查链接是否完整。',
     errorUnsupportedPlatform: '暂不支持该平台的一键安装',
     errorUnsupportedPlatformDesc: '目前仅支持 Hmmsim 2 平台的一键唤起安装，其他平台请前往作品目录手动下载。',
-    errorNotFound: '未找到对应的线路包',
-    errorNotFoundDesc: '该线路可能已被作者下架或不存在。',
-    errorNetwork: '获取线路信息失败',
+    errorNotFound: '未找到对应的作品',
+    errorNotFoundDesc: '该作品可能已被作者下架或不存在。',
+    errorNetwork: '获取作品信息失败',
     errorNetworkDesc: '请检查网络连接后重试。',
     retryButton: '重试',
     goHome: '返回首页',
@@ -102,11 +102,11 @@ export default {
   },
   android: {
     credit: '本站由 {author} 个人开发、出资、运营及维护。官网 {website}，如遇问题欢迎联系 {contact}。',
-    uploadRowTitle: '上传原创或授权线路',
+    uploadRowTitle: '上传原创或授权作品',
     uploadRowAction: '上传教程',
     licenseSoftware: '本 App 按照 {gplLink} 免费发布，可自由使用及转发推介；',
     licenseGplLink: 'GPLv3 协议',
     licenseContentNotice:
-      'App 内提供的线路及各类资源版权归其原作者所有。除非原作者另有说明，如需传播、修改或用于商业用途，须事先取得原作者授权。',
+      'App 内提供的作品及各类资源版权归其原作者所有。除非原作者另有说明，如需传播、修改或用于商业用途，须事先取得原作者授权。',
   },
 }

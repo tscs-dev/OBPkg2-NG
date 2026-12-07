@@ -281,3 +281,8 @@
 .content-page-prose :where(:not(pre) > code)::after {
   content: none;
 }
+
+
+.VPLocalNav {
+  display: none;
+}

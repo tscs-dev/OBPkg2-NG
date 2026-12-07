@@ -52,7 +52,7 @@ const gplPath = computed(() => {
 
       <!-- 1. 站点公告（置顶优先显示；旧版失效 uptime 表格已移除） -->
       <WikiAnnouncementPanel class="-mx-3.5 -sm:mx-5 -mt-4" topic="status" />
-
+      
       <!-- 2. 预留广告位（由 VITE_ANDROID_AD_ENABLED 控制，默认关闭时零 DOM 输出） -->
       <AndroidAdSlot />
 
