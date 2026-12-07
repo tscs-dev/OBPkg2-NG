@@ -1,17 +1,24 @@
-// https://vitepress.dev/guide/custom-theme
 import { h } from 'vue'
 import type { Theme } from 'vitepress'
-import DefaultTheme from 'vitepress/theme'
+import { useData, inBrowser } from 'vitepress'
+import { watchEffect } from 'vue'
+import DefaultTheme from 'vitepress/theme-without-fonts'
+import CustomToolbar from '../components/CustomToolbar.vue'
 import './style.css'
 
 export default {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
-      // https://vitepress.dev/guide/extending-default-theme#layout-slots
+      'layout-top': () => h(CustomToolbar),
     })
   },
-  enhanceApp({ app, router, siteData }) {
-    // ...
-  }
+  setup() {
+    const { lang } = useData()
+    watchEffect(() => {
+      if (inBrowser) {
+        document.cookie = `vp_lang=${lang.value}; max-age=31536000; path=/`
+      }
+    })
+  },
 } satisfies Theme

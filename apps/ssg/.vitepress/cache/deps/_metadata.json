@@ -1,29 +1,107 @@
 {
-  "hash": "fc3b5347",
-  "configHash": "afea1596",
-  "lockfileHash": "22fe3439",
-  "browserHash": "78bbd6af",
+  "hash": "597c7e87",
+  "configHash": "0098eabf",
+  "lockfileHash": "cf036859",
+  "browserHash": "e7892698",
   "optimized": {
+    "@lucide/vue": {
+      "src": "../../../../../node_modules/.pnpm/@lucide+vue@1.88.0_vue@3.5.44_typescript@6.0.3_/node_modules/@lucide/vue/dist/esm/lucide-vue.mjs",
+      "file": "@lucide_vue.js",
+      "fileHash": "287090e2",
+      "needsInterop": false
+    },
+    "cn": {
+      "src": "../../../../../node_modules/.pnpm/cn@0.5.2/node_modules/cn/dist/index.js",
+      "file": "cn.js",
+      "fileHash": "4dacd425",
+      "needsInterop": false
+    },
+    "reka-ui": {
+      "src": "../../../../../node_modules/.pnpm/reka-ui@2.12.0_vue@3.5.44_typescript@6.0.3_/node_modules/reka-ui/dist/index.js",
+      "file": "reka-ui.js",
+      "fileHash": "ae995cfa",
+      "needsInterop": false
+    },
     "vitepress > @vue/devtools-api": {
       "src": "../../../../../node_modules/.pnpm/@vue+devtools-api@8.2.1/node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress_n_@vue_devtools-api.js",
-      "fileHash": "ac098136",
+      "fileHash": "0036d619",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../../../node_modules/.pnpm/@vueuse+core@15.1.0_vue@3.5.44_typescript@6.0.3_/node_modules/@vueuse/core/dist/index.js",
       "file": "vitepress_n_@vueuse_core.js",
-      "fileHash": "aee1ec52",
+      "fileHash": "03fa2358",
       "needsInterop": false
     },
     "vue": {
       "src": "../../../../../node_modules/.pnpm/vue@3.5.44_typescript@6.0.3/node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "7cd3d9f6",
+      "fileHash": "f87ffbcd",
       "needsInterop": false
     }
   },
   "chunks": {
+    "HoverCardContentImpl-DmSHkwEX": {
+      "file": "HoverCardContentImpl-DmSHkwEX.js",
+      "isDynamicEntry": true
+    },
+    "PopoverContentImpl-ohA8sEXL": {
+      "file": "PopoverContentImpl-ohA8sEXL.js",
+      "isDynamicEntry": false
+    },
+    "PopoverContentModal-ByegZ84G": {
+      "file": "PopoverContentModal-ByegZ84G.js",
+      "isDynamicEntry": true
+    },
+    "PopoverContentNonModal-DqP2zloI": {
+      "file": "PopoverContentNonModal-DqP2zloI.js",
+      "isDynamicEntry": true
+    },
+    "PopoverRoot-D_5PHRay": {
+      "file": "PopoverRoot-D_5PHRay.js",
+      "isDynamicEntry": false
+    },
+    "PopperRoot-SvdgJ1oZ": {
+      "file": "PopperRoot-SvdgJ1oZ.js",
+      "isDynamicEntry": false
+    },
+    "TooltipContentHoverable-C90a9Y58": {
+      "file": "TooltipContentHoverable-C90a9Y58.js",
+      "isDynamicEntry": true
+    },
+    "TooltipContentImpl-CTUB-xyI": {
+      "file": "TooltipContentImpl-CTUB-xyI.js",
+      "isDynamicEntry": true
+    },
+    "TooltipContentImpl-CpXgkzJJ": {
+      "file": "TooltipContentImpl-CpXgkzJJ.js",
+      "isDynamicEntry": false
+    },
+    "TooltipRoot-Cey40dlP": {
+      "file": "TooltipRoot-Cey40dlP.js",
+      "isDynamicEntry": false
+    },
+    "useForwardProps-BCP17yjb": {
+      "file": "useForwardProps-BCP17yjb.js",
+      "isDynamicEntry": false
+    },
+    "useGraceArea-CRwPV1Ip": {
+      "file": "useGraceArea-CRwPV1Ip.js",
+      "isDynamicEntry": false
+    },
+    "useHideOthers-C5OWsAHy": {
+      "file": "useHideOthers-C5OWsAHy.js",
+      "isDynamicEntry": false
+    },
+    "useTriggerId-7bzf10sP": {
+      "file": "useTriggerId-7bzf10sP.js",
+      "isDynamicEntry": false
+    },
+    "utils-j4gmrYBQ": {
+      "file": "utils-j4gmrYBQ.js",
+      "isDynamicEntry": false
+    },
     "vue.runtime.esm-bundler-C50l4kcE": {
       "file": "vue.runtime.esm-bundler-C50l4kcE.js",
       "isDynamicEntry": false

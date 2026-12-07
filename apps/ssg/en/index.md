@@ -1,5 +1,4 @@
 ---
-# https://vitepress.dev/reference/default-theme-home-page
 layout: home
 
 hero:
@@ -7,11 +6,11 @@ hero:
   tagline: HSRoutes is dedicated to providing a comprehensive and user-friendly online content platform for creators and users in the train simulation community.
   actions:
     - theme: brand
-      text: Markdown Examples
-      link: /markdown-examples
+      text: Browse Add-ons
+      link: javascript:void(0)
     - theme: alt
-      text: API Examples
-      link: /api-examples
+      text: About
+      link: javascript:void(0)
 
 features:
   - title: Feature A
@@ -21,4 +20,3 @@ features:
   - title: Feature C
     details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
 ---
-
