@@ -38,6 +38,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { ENV } from '@/config/env'
 
 type DetailTab = 'description' | 'downloads' | 'comments'
 
@@ -117,15 +118,16 @@ const commentLangMap: Record<string, string> = {
 
 const commentIframeSrc = computed(() => {
   if (!pkg.value) return ''
+  const root = ENV.interactRootUrl.replace(/\/+$/, '')
   const lang = commentLangMap[locale.value] ?? locale.value
   const params = new URLSearchParams({ lang, pkg: pkg.value.Identifier })
-  return `https://bvecs.zbx1425.cn/bcs-ugc/commentview.php?${params.toString()}`
+  return `${root}/bcs-ugc/commentview.php?${params.toString()}`
 })
 
 const commentIframeHeight = ref(300)
 const commentIframeLoaded = ref(false)
 
-const COMMENT_ORIGIN = 'https://bvecs.zbx1425.cn'
+const COMMENT_ORIGIN = ENV.interactOrigin
 const MAX_IFRAME_HEIGHT = 10000
 
 function handleCommentMessage(e: MessageEvent) {
