@@ -24,11 +24,19 @@ let abortController: AbortController | null = null
 
 const numberFormatter = computed(() => new Intl.NumberFormat(lang.value || 'zh-CN'))
 
+const isEnglish = computed(() => (lang.value || '').startsWith('en'))
+
 const formattedDownloads = computed(() => {
   if (!stats.value) return null
   const count = Number(stats.value.downloadCount)
   if (!Number.isFinite(count)) return null
   if (count >= 10_000) {
+    if (isEnglish.value) {
+      return {
+        value: String(Math.floor(count / 1000)),
+        unit: ',000+',
+      }
+    }
     return {
       value: (count / 10_000).toFixed(1),
       unit: t.value.stats.unitTenThousand,

@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
 
       <div
         v-else-if="doc?.html"
-        class="prose prose-sm max-w-none wiki-prose text-sm leading-relaxed"
+        class="prose prose-sm prose-site wiki-prose max-w-none text-sm leading-relaxed"
         v-html="doc.html"
       />
     </div>

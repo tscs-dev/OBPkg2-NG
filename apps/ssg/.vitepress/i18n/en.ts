@@ -15,7 +15,7 @@ export default {
     users: 'Total Users',
     packages: 'Route Packages',
     operating: 'In Operation',
-    unitTenThousand: '×10k',
+    unitTenThousand: '',
     unitTimes: '',
     unitUsers: '',
     unitPackages: '',
