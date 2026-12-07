@@ -29,6 +29,7 @@ export default ({ mode }: ConfigEnv) => {
   return defineConfig({
     title: 'HSRoutes',
     description: 'HSRoutes is dedicated to providing a comprehensive and user-friendly online content platform for creators and users in the train simulation community.',
+    appearance: false,
 
     locales: Object.fromEntries(
       localeConfigs.map(({ key, lang, label, title, description }) => [
