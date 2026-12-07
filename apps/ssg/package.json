@@ -1,0 +1,16 @@
+{
+  "name": "@obpkg/ssg",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "packageManager": "pnpm@10.14.0",
+  "devDependencies": {
+    "vitepress": "2.0.0-alpha.21",
+    "vue": "^3.5.44"
+  }
+}
