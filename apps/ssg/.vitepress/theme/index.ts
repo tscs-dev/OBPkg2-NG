@@ -1,18 +1,13 @@
-import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import { useData, inBrowser } from 'vitepress'
 import { watchEffect } from 'vue'
 import DefaultTheme from 'vitepress/theme-without-fonts'
-import CustomToolbar from '../components/CustomToolbar.vue'
+import SiteLayout from './SiteLayout.vue'
 import './style.css'
 
 export default {
   extends: DefaultTheme,
-  Layout: () => {
-    return h(DefaultTheme.Layout, null, {
-      'layout-top': () => h(CustomToolbar),
-    })
-  },
+  Layout: SiteLayout,
   setup() {
     const { lang } = useData()
     watchEffect(() => {

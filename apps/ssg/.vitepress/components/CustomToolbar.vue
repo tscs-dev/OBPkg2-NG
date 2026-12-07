@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useData, useRouter } from 'vitepress'
+import { useData, useRoute, useRouter, inBrowser } from 'vitepress'
 import { Home, Package, Info, Globe, Menu } from '@lucide/vue'
 import { SUPPORTED_LOCALES, getMessages } from '../i18n'
+import { buildRegUrl } from '../lib/env'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,9 +20,8 @@ import {
 import { Separator } from '@/components/ui/separator'
 
 const { lang, localeIndex } = useData()
+const route = useRoute()
 const router = useRouter()
-
-const regFrontendUrl = import.meta.env.VITE_REG_FRONTEND_URL ?? ''
 
 const t = computed(() => getMessages(lang.value))
 
@@ -29,6 +29,7 @@ const mobileMenuOpen = ref(false)
 
 const localeMap: Record<string, string> = {
   root: 'en',
+  en: 'en',
   'zh-CN': 'zh-CN',
   zh: 'zh',
   ja: 'ja',
@@ -38,14 +39,26 @@ const localeMap: Record<string, string> = {
 const currentLocaleCode = computed(() => localeMap[localeIndex.value] ?? 'en')
 
 function localePath(path: string) {
-  if (localeIndex.value === 'root') return path
-  return `/${localeIndex.value}${path}`
+  const prefix = currentLocaleCode.value
+  return `/${prefix}${path}`
 }
 
+const isHomeActive = computed(() => {
+  const normalized = route.path.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/'
+  return normalized === `/${currentLocaleCode.value}` || normalized === '/'
+})
+
+const packagesUrl = computed(() => buildRegUrl('/packages'))
+const aboutUrl = computed(() => buildRegUrl('/about'))
+
 function handleLocaleChange(targetCode: string) {
-  const prefix = targetCode === 'en' ? '' : `/${targetCode}`
-  const targetPath = `${prefix}/`
-  router.go(targetPath)
+  const currentPrefix = `/${currentLocaleCode.value}`
+  let subPath = route.path.startsWith(currentPrefix)
+    ? route.path.slice(currentPrefix.length)
+    : '/'
+  if (!subPath.startsWith('/')) subPath = `/${subPath}`
+  const search = inBrowser ? window.location.search : ''
+  router.go(`/${targetCode}${subPath}${search}`)
 }
 </script>
 
@@ -76,14 +89,23 @@ function handleLocaleChange(targetCode: string) {
         <nav class="hidden sm:flex items-center h-12" aria-label="Main navigation">
           <a
             :href="localePath('/')"
-            class="relative h-full px-2 sm:px-3 flex items-center gap-1.5 text-[13px] font-medium transition-colors text-white/80 hover:text-white hover:bg-black/10"
+            class="relative h-full px-2 sm:px-3 flex items-center gap-1.5 text-[13px] font-medium transition-colors"
+            :class="
+              isHomeActive
+                ? 'bg-black/15 text-white'
+                : 'text-white/80 hover:text-white hover:bg-black/10'
+            "
           >
             <Home class="size-3.5 shrink-0" />
             <span>{{ t.nav.home }}</span>
+            <span
+              v-if="isHomeActive"
+              class="absolute inset-x-0 bottom-0 h-0.5 bg-white"
+            />
           </a>
 
           <a
-            :href="`${regFrontendUrl}/#/packages`"
+            :href="packagesUrl"
             class="relative h-full px-2 sm:px-3 flex items-center gap-1.5 text-[13px] font-medium transition-colors text-white/80 hover:text-white hover:bg-black/10"
           >
             <Package class="size-3.5 shrink-0" />
@@ -91,7 +113,7 @@ function handleLocaleChange(targetCode: string) {
           </a>
 
           <a
-            :href="`${regFrontendUrl}/#/about`"
+            :href="aboutUrl"
             class="relative h-full px-2 sm:px-3 flex items-center gap-1.5 text-[13px] font-medium transition-colors text-white/80 hover:text-white hover:bg-black/10"
           >
             <Info class="size-3.5 shrink-0" />
@@ -144,14 +166,19 @@ function handleLocaleChange(targetCode: string) {
       <nav class="flex flex-col py-2" aria-label="Mobile navigation">
         <a
           :href="localePath('/')"
-          class="px-5 py-2.5 flex items-center gap-3 text-sm font-medium transition-colors text-foreground/85 hover:bg-muted/80 hover:text-foreground"
+          class="px-5 py-2.5 flex items-center gap-3 text-sm font-medium transition-colors"
+          :class="
+            isHomeActive
+              ? 'bg-primary/10 text-primary'
+              : 'text-foreground/85 hover:bg-muted/80 hover:text-foreground'
+          "
           @click="mobileMenuOpen = false"
         >
           <Home class="size-4 shrink-0" />
           <span>{{ t.nav.home }}</span>
         </a>
         <a
-          :href="`${regFrontendUrl}/#/packages`"
+          :href="packagesUrl"
           class="px-5 py-2.5 flex items-center gap-3 text-sm font-medium transition-colors text-foreground/85 hover:bg-muted/80 hover:text-foreground"
           @click="mobileMenuOpen = false"
         >
@@ -159,7 +186,7 @@ function handleLocaleChange(targetCode: string) {
           <span>{{ t.nav.packages }}</span>
         </a>
         <a
-          :href="`${regFrontendUrl}/#/about`"
+          :href="aboutUrl"
           class="px-5 py-2.5 flex items-center gap-3 text-sm font-medium transition-colors text-foreground/85 hover:bg-muted/80 hover:text-foreground"
           @click="mobileMenuOpen = false"
         >
