@@ -5,10 +5,14 @@ titleTemplate: false
 description: GNU 通用公共授权第三版（GPLv3）中文翻译。
 ---
 
-# GNU General Public License
-# GNU通用公共许可证
-## Version 3, 29 June 2007
-## 第3版 2007年6月29日
+<script setup>
+import ContentPage from '../.vitepress/components/ContentPage.vue'
+</script>
+
+<ContentPage>
+
+## GNU General Public License
+### Version 3, 29 June 2007
 
 ```
 Copyright © 2007 Free Software Foundation, Inc.  <https://fsf.org/>
@@ -20,7 +24,7 @@ Everyone is permitted to copy and distribute verbatim copies of this license doc
 Begin license text. 
 许可证文本开始。
 
-## Preamble序言
+## Preamble 序言
 
 The GNU General Public License is a free, copyleft license for software and other kinds of works.
 GNU通用公共许可证是面向软件及其他形式作品的、自由的著佐权许可证。
@@ -385,3 +389,5 @@ End license text.
 
 译文声明：本中译文系基于吴瑞、王荷舒、赵振华、郭雪雯、Sikkim的译文投稿，在20230409、0514、0521、0716、0806译文评审会上经卫剑钒、沈芬律师、徐美玲助理教授、周明辉教授、宋雷教授集体审定而成。本译文按照CC0授权你使用、复制及传播等。但也请你注意，本译文并非官方译文，仅为便于阅读、理解、研讨而翻译，开放原子开源基金会不提供与本译文相关的任何明示或默示保证。GPL第3.0版的原文请见https://www.gnu.org/licenses/gpl-3.0.en.html
 这是GNU通用公共许可证（GNU GPL）的非正式简体中文翻译，由开放原子开源基金会组织翻译。它并未被自由软件基金会发布，也并非使用GNU GPL软件的分发条款的法律声明——只有GNU GPL的原始英文版才有法律意义。不过，我们希望本翻译能够帮助简体中文用户更好地理解GNU GPL。你可以发布本翻译的修改版或原版，但你必须基于 http://www.gnu.org/licenses/translations.html 的条款发布。
+
+</ContentPage>
