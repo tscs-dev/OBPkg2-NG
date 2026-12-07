@@ -74,7 +74,7 @@ const copyrightText = computed(() => t('about.copyright', { year: currentYear })
             </div>
 
             <a
-              href="/about/licenses-frontend.md"
+              href="/about/licenses-frontend.html"
               target="_blank"
               class="text-sm inline-flex items-center gap-1.5 text-primary hover:underline underline-offset-4"
             >

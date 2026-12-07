@@ -43,7 +43,8 @@ export async function fetchWikiDoc(
 
 export async function fetchSiteStats(signal?: AbortSignal): Promise<SiteStats> {
   // statapi.php 返回 Content-Type: text/html，用 parseResponse 确保转为 JSON
-  return ofetch<SiteStats>(ENV.statsUrl, {
+  const root = ENV.interactRootUrl.replace(/\/+$/, '')
+  return ofetch<SiteStats>(`${root}/bcs-ugc/statapi.php`, {
     timeout: 20_000,
     signal,
     parseResponse: (txt) => JSON.parse(txt) as SiteStats,

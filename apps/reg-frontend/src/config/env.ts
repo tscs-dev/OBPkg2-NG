@@ -1,17 +1,13 @@
-const filePickerUrl =
-  (import.meta.env.VITE_FILE_PICKER_URL as string | undefined) ??
-  'https://storage.zulubox.me/hpfm/bvecs/picker.php'
+const filePickerUrl = import.meta.env.VITE_FILE_PICKER_URL
 
 export const ENV = {
-  apiRootUrl: (import.meta.env.VITE_API_ROOT_URL as string | undefined) ?? 'https://api.bvecs.zbx1425.cn/v1',
-  docRootUrl: (import.meta.env.VITE_DOC_ROOT_URL as string | undefined) ?? 'https://wiki.zbx1425.cn/',
-  statsUrl: (import.meta.env.VITE_STATS_URL as string | undefined) ?? 'https://bvecs.zbx1425.cn/bcs-ugc/statapi.php',
-  installEndpoint: (import.meta.env.VITE_INSTALL_ENDPOINT as string | undefined) ?? 'https://bvecs.zbx1425.cn/install/',
-  analyticsUrl: 'https://bvecs.zbx1425.cn/analytics',
-  lskyApiUrl:
-    (import.meta.env.VITE_LSKY_API_URL as string | undefined) ??
-    'https://storage.zbx1425.cn/img-lsky/api/v1/upload',
-  lskyApiToken: (import.meta.env.VITE_LSKY_API_TOKEN as string | undefined) ?? '',
+  apiRootUrl: import.meta.env.VITE_API_ROOT_URL,
+  docRootUrl: import.meta.env.VITE_DOC_ROOT_URL,
+  interactRootUrl: import.meta.env.VITE_INTERACT_ROOT_URL,
+  installEndpoint: import.meta.env.VITE_INSTALL_URL,
+  analyticsUrl: import.meta.env.VITE_ANALYTICS_URL,
+  lskyApiUrl: import.meta.env.VITE_LSKY_API_URL,
+  lskyApiToken: import.meta.env.VITE_LSKY_API_TOKEN,
   filePickerUrl,
   filePickerOrigin: new URL(filePickerUrl).origin,
 } as const

@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
+import { ValidateEnv } from '@julr/vite-plugin-validate-env'
 
 const pkgJson = JSON.parse(
   fs.readFileSync(path.resolve(import.meta.dirname, './package.json'), 'utf-8'),
@@ -12,7 +13,9 @@ const pkgJson = JSON.parse(
 export default defineConfig({
   plugins: [
     vue(), 
-    tailwindcss()
+    tailwindcss(),
+
+    ValidateEnv(),
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkgJson.version ?? '0.0.0'),
