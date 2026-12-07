@@ -45,23 +45,6 @@ const gplPath = computed(() => {
             support@zbx1425.cn
           </a>{{ t.android.creditSuffix }}
         </div>
-
-        <!-- 创作者上传入口 -->
-        <a
-          :href="uploadGuideUrl"
-          target="_blank"
-          rel="noopener"
-          class="px-3.5 py-3 flex items-center justify-between gap-3 hover:bg-muted/40 transition-colors"
-        >
-          <span class="flex items-center gap-2 min-w-0 text-sm font-semibold tracking-tight text-foreground">
-            <Upload class="size-3.5 text-muted-foreground shrink-0" />
-            <span class="truncate">{{ t.android.uploadRowTitle }}</span>
-          </span>
-          <span class="inline-flex items-center gap-1 text-xs font-medium text-primary shrink-0">
-            <span>{{ t.android.uploadRowAction }}</span>
-            <ExternalLink class="size-3" />
-          </span>
-        </a>
       </section>
 
       <!-- 1. 站点公告（置顶优先显示；旧版失效 uptime 表格已移除） -->
@@ -75,26 +58,6 @@ const gplPath = computed(() => {
 
       <!-- 4. 开发联络、上传入口与开源版权须知 -->
       <section class="border border-border bg-card divide-y divide-border text-xs sm:text-sm">
-        <!-- 开发与联络 -->
-        <div class="p-3.5 text-muted-foreground leading-relaxed">
-          {{ t.android.creditPrefix }}
-          <a
-            href="https://www.zbx1425.cn"
-            target="_blank"
-            rel="noopener"
-            class="font-medium text-foreground hover:text-primary hover:underline underline-offset-4"
-          >
-            Zbx1425
-          </a>
-          {{ t.android.creditMid }}
-          <span class="font-medium text-foreground">bvecs.zbx1425.cn</span>{{ t.android.creditContactPrefix }}
-          <a
-            href="mailto:support@zbx1425.cn"
-            class="text-primary hover:underline underline-offset-4"
-          >
-            support@zbx1425.cn
-          </a>{{ t.android.creditSuffix }}
-        </div>
 
         <!-- 创作者上传入口 -->
         <a

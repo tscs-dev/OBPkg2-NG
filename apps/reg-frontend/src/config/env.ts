@@ -1,6 +1,7 @@
 const filePickerUrl = import.meta.env.VITE_FILE_PICKER_URL
 
 export const ENV = {
+  ssgRootUrl: import.meta.env.VITE_SSG_ROOT_URL || 'https://bvecs.zbx1425.cn',
   apiRootUrl: import.meta.env.VITE_API_ROOT_URL,
   docRootUrl: import.meta.env.VITE_DOC_ROOT_URL,
   interactRootUrl: import.meta.env.VITE_INTERACT_ROOT_URL,

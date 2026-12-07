@@ -5,6 +5,7 @@ export default {
   },
   nav: {
     home: 'Home',
+    creatorHome: 'Creator Home',
     packages: 'Add-ons',
     about: 'About',
     englishNames: 'English Names',

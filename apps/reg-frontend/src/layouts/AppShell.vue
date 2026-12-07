@@ -9,6 +9,7 @@ import {
   Globe,
   Home,
   Info,
+  LayoutDashboard,
   LogIn,
   LogOut,
   Menu,
@@ -18,6 +19,7 @@ import {
   User,
   X,
 } from '@lucide/vue'
+import { ENV } from '@/config/env'
 import { SUPPORTED_LOCALES } from '@/i18n'
 import { usePreferencesStore } from '@/stores/preferences'
 import { useAuthStore } from '@/stores/auth'
@@ -78,8 +80,8 @@ const loginLocation = computed(() => {
   }
 })
 
-function isNavActive(target: 'home' | 'packages' | 'about'): boolean {
-  if (target === 'home') return route.name === 'home'
+function isNavActive(target: 'creatorHome' | 'packages' | 'about'): boolean {
+  if (target === 'creatorHome') return route.name === 'home'
   if (target === 'about') return route.name === 'about'
   return (
     route.name === 'packages' ||
@@ -131,19 +133,27 @@ function handleLogout() {
             </button>
 
             <nav class="hidden sm:flex items-center h-12" aria-label="Main navigation">
+              <a
+                :href="ENV.ssgRootUrl"
+                class="relative h-full px-2 sm:px-3 flex items-center gap-1.5 text-[13px] font-medium transition-colors text-white/80 hover:text-white hover:bg-black/10"
+              >
+                <Home class="size-3.5 shrink-0" />
+                <span>{{ t('nav.home') }}</span>
+              </a>
+
               <router-link
                 to="/"
                 class="relative h-full px-2 sm:px-3 flex items-center gap-1.5 text-[13px] font-medium transition-colors"
                 :class="
-                  isNavActive('home')
+                  isNavActive('creatorHome')
                     ? 'bg-black/15 text-white'
                     : 'text-white/80 hover:text-white hover:bg-black/10'
                 "
               >
-                <Home class="size-3.5 shrink-0" />
-                <span>{{ t('nav.home') }}</span>
+                <LayoutDashboard class="size-3.5 shrink-0" />
+                <span>{{ t('nav.creatorHome') }}</span>
                 <span
-                  v-if="isNavActive('home')"
+                  v-if="isNavActive('creatorHome')"
                   class="absolute inset-x-0 bottom-0 h-0.5 bg-white"
                 />
               </router-link>
@@ -305,18 +315,26 @@ function handleLogout() {
           </SheetHeader>
           <Separator />
           <nav class="flex flex-col py-2" aria-label="Mobile navigation">
+            <a
+              :href="ENV.ssgRootUrl"
+              class="px-5 py-2.5 flex items-center gap-3 text-sm font-medium transition-colors text-foreground/85 hover:bg-muted/80 hover:text-foreground"
+              @click="mobileMenuOpen = false"
+            >
+              <Home class="size-4 shrink-0" />
+              <span>{{ t('nav.home') }}</span>
+            </a>
             <router-link
               to="/"
               class="px-5 py-2.5 flex items-center gap-3 text-sm font-medium transition-colors"
               :class="
-                isNavActive('home')
+                isNavActive('creatorHome')
                   ? 'bg-primary/10 text-primary'
                   : 'text-foreground/85 hover:bg-muted/80 hover:text-foreground'
               "
               @click="mobileMenuOpen = false"
             >
-              <Home class="size-4 shrink-0" />
-              <span>{{ t('nav.home') }}</span>
+              <LayoutDashboard class="size-4 shrink-0" />
+              <span>{{ t('nav.creatorHome') }}</span>
             </router-link>
             <router-link
               to="/packages"

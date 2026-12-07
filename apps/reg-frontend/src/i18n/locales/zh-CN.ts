@@ -5,6 +5,7 @@ export default {
   },
   nav: {
     home: '首页',
+    creatorHome: '创作者首页',
     packages: '作品目录',
     about: '关于',
     englishNames: 'English Names',

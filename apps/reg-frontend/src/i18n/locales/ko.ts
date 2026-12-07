@@ -5,6 +5,7 @@ export default {
   },
   nav: {
     home: '홈',
+    creatorHome: '크리에이터 홈',
     packages: '애드온 목록',
     about: '소개',
     englishNames: 'English Names',
