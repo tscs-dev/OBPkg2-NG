@@ -282,6 +282,9 @@
   content: none;
 }
 
+.VPContent {
+  --vp-layout-top-height: 0px !important;
+}
 
 .VPLocalNav {
   display: none;
