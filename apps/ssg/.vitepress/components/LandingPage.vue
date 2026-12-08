@@ -32,14 +32,12 @@ const t = computed(() => getMessages(lang.value))
 const catalogUrl = computed(() => buildRegUrl('/packages'))
 const creatorLoginUrl = computed(() => buildRegUrl('/auth/login'))
 const uploadGuideUrl = computed(() => buildWikiDocUrl(lang.value, 'start'))
-const apkBadgeUrl = computed(() => buildApkBadgeUrl(t.value.landing.badgeTitle))
 
 const gplPath = computed(() => {
   const prefix = localeIndex.value === 'root' ? 'zh-CN' : localeIndex.value
   return `/${prefix}/gplv3`
 })
 
-const badgeFailed = ref(false)
 const packages = ref<PackageSummary[]>([])
 const packagesLoading = ref(true)
 const packagesFailed = ref(false)
@@ -134,19 +132,7 @@ onBeforeUnmount(() => {
               </div>
 
               <div
-                class="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-muted-foreground"
-              >
-                <img
-                    v-if="!badgeFailed"
-                    :src="apkBadgeUrl"
-                    :alt="t.landing.badgeTitle"
-                    class="h-7 w-auto opacity-90"
-                    decoding="async"
-                    @error="badgeFailed = true"
-                  />
-              </div>
-              <div
-                class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-muted-foreground"
+                class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-muted-foreground"
               >
                 <span>{{ t.landing.metaLicense }}</span>
                 <span class="hidden sm:inline text-border" aria-hidden="true">|</span>

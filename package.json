@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev:reg-frontend": "pnpm --filter @obpkg/reg-frontend dev",
+    "dev:ssg": "pnpm --filter @obpkg/ssg dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "preview:reg-frontend": "pnpm --filter @obpkg/reg-frontend preview"

@@ -12,6 +12,8 @@ export default {
     menu: '菜单',
     language: '语言',
     login: '登录',
+    creatorLogin: '创作者登录',
+    creatorRegister: '注册创作者账号',
     myUploaderPage: '我的作者页',
     newPackage: '新建作品',
     adminFiles: '文件审核',
@@ -298,6 +300,7 @@ export default {
     editBreadcrumb: '编辑',
     viewPublicPackage: '查看公开作品页面',
     nav: {
+      notice: '须知',
       info: '基本信息',
       gallery: '图库',
       description: '文字介绍',
@@ -318,6 +321,9 @@ export default {
       versionPending: '等待管理员审核',
       versionRejected: '存在被退回版本',
       versionPublished: '已公开可获取',
+    },
+    notice: {
+      title: '面向创作者公告',
     },
     info: {
       identPanelTitle: '唯一标识',

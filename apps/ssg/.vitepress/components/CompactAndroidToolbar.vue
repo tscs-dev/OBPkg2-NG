@@ -27,6 +27,15 @@ const localeMap: Record<string, string> = {
 
 const currentLocaleCode = computed(() => localeMap[localeIndex.value] ?? 'zh-CN')
 
+function shuffleArray<T>(arr: T[]): T[] {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+const shuffledLocales = shuffleArray([...SUPPORTED_LOCALES])
+
 function handleLocaleChange(targetCode: unknown) {
   if (typeof targetCode !== 'string' || !targetCode) return
   router.go(`/${targetCode}/index.android.html`)
@@ -59,7 +68,7 @@ function handleLocaleChange(targetCode: unknown) {
             @update:model-value="handleLocaleChange"
           >
             <DropdownMenuRadioItem
-              v-for="loc in SUPPORTED_LOCALES"
+              v-for="loc in shuffledLocales"
               :key="loc.code"
               :value="loc.code"
               class="rounded-none cursor-pointer"

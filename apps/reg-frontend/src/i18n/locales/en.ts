@@ -12,6 +12,8 @@ export default {
     menu: 'Menu',
     language: 'Language',
     login: 'Sign In',
+    creatorLogin: 'Creator Sign In',
+    creatorRegister: 'Register Creator Account',
     myUploaderPage: 'My Creator Page',
     newPackage: 'New Add-on',
     adminFiles: 'File Review',
@@ -298,6 +300,7 @@ export default {
     editBreadcrumb: 'Edit',
     viewPublicPackage: 'View Public Add-on Page',
     nav: {
+      notice: 'Notice',
       info: 'Basic Info',
       gallery: 'Gallery',
       description: 'Description',
@@ -318,6 +321,9 @@ export default {
       versionPending: 'Pending admin review',
       versionRejected: 'Has rejected version(s)',
       versionPublished: 'Published and available',
+    },
+    notice: {
+      title: 'Creator Announcements',
     },
     info: {
       identPanelTitle: 'Unique Identifier',

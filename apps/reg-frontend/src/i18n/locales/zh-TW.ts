@@ -12,6 +12,8 @@ export default {
     menu: '選單',
     language: '語言',
     login: '登入',
+    creatorLogin: '創作者登入',
+    creatorRegister: '註冊創作者帳號',
     myUploaderPage: '我的作者頁',
     newPackage: '新增作品',
     adminFiles: '檔案審核',
@@ -298,6 +300,7 @@ export default {
     editBreadcrumb: '編輯',
     viewPublicPackage: '檢視公開作品頁面',
     nav: {
+      notice: '須知',
       info: '基本資訊',
       gallery: '圖庫',
       description: '文字介紹',
@@ -318,6 +321,9 @@ export default {
       versionPending: '等待管理員審核',
       versionRejected: '存在被退回版本',
       versionPublished: '已公開可取得',
+    },
+    notice: {
+      title: '面向創作者公告',
     },
     info: {
       identPanelTitle: '唯一識別碼',

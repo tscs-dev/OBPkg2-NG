@@ -12,6 +12,8 @@ export default {
     menu: 'メニュー',
     language: '言語',
     login: 'ログイン',
+    creatorLogin: 'クリエイターログイン',
+    creatorRegister: 'クリエイターアカウント登録',
     myUploaderPage: 'マイクリエイターページ',
     newPackage: '新規アドオン',
     adminFiles: 'ファイル審査',
@@ -298,6 +300,7 @@ export default {
     editBreadcrumb: '編集',
     viewPublicPackage: '公開アドオンページを見る',
     nav: {
+      notice: 'ご案内',
       info: '基本情報',
       gallery: 'ギャラリー',
       description: '紹介文',
@@ -318,6 +321,9 @@ export default {
       versionPending: '管理者の審査待ち',
       versionRejected: '差し戻されたバージョンあり',
       versionPublished: '公開中・入手可能',
+    },
+    notice: {
+      title: 'クリエイター向けお知らせ',
     },
     info: {
       identPanelTitle: '一意の識別子',

@@ -17,6 +17,7 @@ import {
   Plus,
   Settings,
   User,
+  UserPlus,
   X,
 } from '@lucide/vue'
 import { ENV } from '@/config/env'
@@ -61,6 +62,15 @@ const authStore = useAuthStore()
 const { items: breadcrumbItems } = useBreadcrumb()
 const mobileMenuOpen = ref(false)
 
+function shuffleArray<T>(arr: T[]): T[] {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+const shuffledLocales = shuffleArray([...SUPPORTED_LOCALES])
+
 const isModerator = computed(() => authStore.isLoggedIn && authStore.privilege >= 10)
 const pendingFilesQuery = usePendingFilesCountQuery(isModerator)
 const pendingFilesCount = computed(() => pendingFilesQuery.data.value ?? 0)
@@ -80,6 +90,16 @@ const loginLocation = computed(() => {
   }
 })
 
+const registerLocation = computed(() => {
+  if (route.path.startsWith('/auth/')) {
+    return { name: 'register' as const, query: route.query }
+  }
+  return {
+    name: 'register' as const,
+    query: route.fullPath && route.fullPath !== '/' ? { redirect: route.fullPath } : undefined,
+  }
+})
+
 function isNavActive(target: 'creatorHome' | 'packages' | 'about'): boolean {
   if (target === 'creatorHome') return route.name === 'home'
   if (target === 'about') return route.name === 'about'
@@ -87,6 +107,7 @@ function isNavActive(target: 'creatorHome' | 'packages' | 'about'): boolean {
     route.name === 'packages' ||
     route.name === 'package-detail' ||
     route.name === 'package-new' ||
+    route.name === 'package-new-notice' ||
     String(route.name ?? '').startsWith('package-edit-')
   )
 }
@@ -212,7 +233,7 @@ function handleLogout() {
                   @update:model-value="handleLocaleChange"
                 >
                   <DropdownMenuRadioItem
-                    v-for="loc in SUPPORTED_LOCALES"
+                    v-for="loc in shuffledLocales"
                     :key="loc.code"
                     :value="loc.code"
                     class="rounded-none cursor-pointer"
@@ -292,15 +313,32 @@ function handleLogout() {
             </DropdownMenu>
 
             <!-- 未登录：登录与注册入口 -->
-            <template v-else>
-              <router-link
-                :to="loginLocation"
-                class="h-8 px-2.5 flex items-center gap-1.5 text-sm font-medium bg-black/15 text-white hover:bg-black/25 border border-white/25 transition-colors"
-              >
-                <LogIn class="size-3.5 shrink-0" />
-                <span>{{ t('nav.login') }}</span>
-              </router-link>
-            </template>
+            <DropdownMenu v-else>
+              <DropdownMenuTrigger as-child>
+                <button
+                  type="button"
+                  class="h-8 px-2.5 flex items-center gap-1.5 text-sm font-medium bg-black/15 text-white hover:bg-black/25 border border-white/25 transition-colors cursor-pointer"
+                >
+                  <LogIn class="size-3.5 shrink-0" />
+                  <span>{{ t('nav.login') }}</span>
+                  <ChevronDown class="size-3 opacity-80 shrink-0" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" class="w-52 rounded-none">
+                <DropdownMenuItem as-child class="rounded-none cursor-pointer">
+                  <router-link :to="loginLocation">
+                    <LogIn class="size-3.5" />
+                    <span>{{ t('nav.creatorLogin') }}</span>
+                  </router-link>
+                </DropdownMenuItem>
+                <DropdownMenuItem as-child class="rounded-none cursor-pointer">
+                  <router-link :to="registerLocation">
+                    <UserPlus class="size-3.5" />
+                    <span>{{ t('nav.creatorRegister') }}</span>
+                  </router-link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </header>
@@ -362,6 +400,26 @@ function handleLogout() {
               <Info class="size-4 shrink-0" />
               <span>{{ t('nav.about') }}</span>
             </router-link>
+
+            <template v-if="!authStore.isLoggedIn">
+              <Separator class="my-1" />
+              <router-link
+                :to="loginLocation"
+                class="px-5 py-2.5 flex items-center gap-3 text-sm font-medium transition-colors text-foreground/85 hover:bg-muted/80 hover:text-foreground"
+                @click="mobileMenuOpen = false"
+              >
+                <LogIn class="size-4 shrink-0" />
+                <span>{{ t('nav.creatorLogin') }}</span>
+              </router-link>
+              <router-link
+                :to="registerLocation"
+                class="px-5 py-2.5 flex items-center gap-3 text-sm font-medium transition-colors text-foreground/85 hover:bg-muted/80 hover:text-foreground"
+                @click="mobileMenuOpen = false"
+              >
+                <UserPlus class="size-4 shrink-0" />
+                <span>{{ t('nav.creatorRegister') }}</span>
+              </router-link>
+            </template>
           </nav>
         </SheetContent>
       </Sheet>

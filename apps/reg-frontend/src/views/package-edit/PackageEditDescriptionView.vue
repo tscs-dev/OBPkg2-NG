@@ -83,7 +83,7 @@ async function handleSave() {
 <template>
   <form class="space-y-4" @submit.prevent="handleSave">
     <FormPanel :title="t('packageEdit.description.panelTitle')">
-      <div class="p-3">
+      <div class="">
         <RichTextEditor ref="editorRef" v-model="descriptionHtml" :disabled="isSaving" />
       </div>
 

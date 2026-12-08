@@ -15,6 +15,7 @@ import {
   Layers,
   Lock,
   RefreshCw,
+  ScrollText,
 } from '@lucide/vue'
 import SidebarLayout from '@/layouts/SidebarLayout.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -34,7 +35,7 @@ const authStore = useAuthStore()
 const preferences = usePreferencesStore()
 const { setLabel } = useSetBreadcrumbLabel()
 
-const isCreateMode = computed(() => route.name === 'package-new')
+const isCreateMode = computed(() => route.name === 'package-new' || route.name === 'package-new-notice')
 
 const packageId = computed<number | null>(() => {
   if (isCreateMode.value) return null
@@ -205,10 +206,28 @@ watchEffect(() => {
           <Separator />
 
           <!-- 主编辑导航 -->
-          <nav :aria-label="t('packageEdit.editBreadcrumb')" class="space-y-0.5">
+          <nav :aria-label="t('packageEdit.editBreadcrumb')" class="space-y-0.5 -my-2">
+            <!-- 须知 -->
+            <router-link
+              :to="isCreateMode ? '/packages/new/notice' : `/packages/${packageId}/edit/notice`"
+              class="w-full px-2.5 py-2 flex items-center gap-2 text-sm transition-colors"
+              :class="
+                route.name === 'package-new-notice' || route.name === 'package-edit-notice'
+                  ? 'bg-primary/10 text-primary font-medium'
+                  : 'text-foreground/85 hover:bg-muted/80 hover:text-foreground'
+              "
+            >
+              <ScrollText class="size-4 shrink-0" />
+              <span>{{ t('packageEdit.nav.notice') }}</span>
+            </router-link>
+
+            <div class="py-1.5">
+              <Separator />
+            </div>
+
             <!-- 基本信息 -->
             <router-link
-              :to="isCreateMode ? '/packages/new' : `/packages/${packageId}/edit/info`"
+              :to="isCreateMode ? '/packages/new/info' : `/packages/${packageId}/edit/info`"
               class="w-full px-2.5 py-2 flex items-center gap-2 text-sm transition-colors"
               :class="
                 route.name === 'package-new' || route.name === 'package-edit-info'

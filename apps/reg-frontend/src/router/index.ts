@@ -44,9 +44,15 @@ const router = createRouter({
       path: '/packages/new',
       component: () => import('@/views/package-edit/PackageEditLayoutView.vue'),
       meta: { requiresAuth: true, minPrivilege: 0 },
+      redirect: '/packages/new/notice',
       children: [
         {
-          path: '',
+          path: 'notice',
+          name: 'package-new-notice',
+          component: () => import('@/views/package-edit/PackageEditNoticeView.vue'),
+        },
+        {
+          path: 'info',
           name: 'package-new',
           component: () => import('@/views/package-edit/PackageEditInfoView.vue'),
         },
@@ -77,6 +83,11 @@ const router = createRouter({
         return true
       },
       children: [
+        {
+          path: 'notice',
+          name: 'package-edit-notice',
+          component: () => import('@/views/package-edit/PackageEditNoticeView.vue'),
+        },
         {
           path: 'info',
           name: 'package-edit-info',

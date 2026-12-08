@@ -12,6 +12,8 @@ export default {
     menu: '메뉴',
     language: '언어',
     login: '로그인',
+    creatorLogin: '크리에이터 로그인',
+    creatorRegister: '크리에이터 회원가입',
     myUploaderPage: '내 크리에이터 페이지',
     newPackage: '새 애드온',
     adminFiles: '파일 검수',
@@ -298,6 +300,7 @@ export default {
     editBreadcrumb: '편집',
     viewPublicPackage: '공개 애드온 페이지 보기',
     nav: {
+      notice: '안내',
       info: '기본 정보',
       gallery: '갤러리',
       description: '상세 설명',
@@ -318,6 +321,9 @@ export default {
       versionPending: '관리자 검수 대기 중',
       versionRejected: '반려된 버전이 있습니다',
       versionPublished: '공개 및 이용 가능',
+    },
+    notice: {
+      title: '크리에이터 공지사항',
     },
     info: {
       identPanelTitle: '고유 식별자',

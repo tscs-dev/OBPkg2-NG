@@ -27,6 +27,15 @@ const t = computed(() => getMessages(lang.value))
 
 const mobileMenuOpen = ref(false)
 
+function shuffleArray<T>(arr: T[]): T[] {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+const shuffledLocales = shuffleArray([...SUPPORTED_LOCALES])
+
 const localeMap: Record<string, string> = {
   root: 'en',
   en: 'en',
@@ -140,7 +149,7 @@ function handleLocaleChange(targetCode: string) {
               @update:model-value="handleLocaleChange"
             >
               <DropdownMenuRadioItem
-                v-for="loc in SUPPORTED_LOCALES"
+                v-for="loc in shuffledLocales"
                 :key="loc.code"
                 :value="loc.code"
                 class="rounded-none cursor-pointer"
