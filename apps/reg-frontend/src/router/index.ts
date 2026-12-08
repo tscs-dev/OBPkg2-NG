@@ -53,7 +53,7 @@ const router = createRouter({
         },
         {
           path: 'info',
-          name: 'package-new',
+          name: 'package-new-info',
           component: () => import('@/views/package-edit/PackageEditInfoView.vue'),
         },
       ],

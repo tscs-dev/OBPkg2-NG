@@ -106,7 +106,7 @@ function isNavActive(target: 'creatorHome' | 'packages' | 'about'): boolean {
   return (
     route.name === 'packages' ||
     route.name === 'package-detail' ||
-    route.name === 'package-new' ||
+    route.name === 'package-new-info' ||
     route.name === 'package-new-notice' ||
     String(route.name ?? '').startsWith('package-edit-')
   )

@@ -21,6 +21,14 @@ function packagesLink(t: (k: string) => string): BreadcrumbItemData {
   return { label: t('packages.breadcrumb'), to: '/packages' }
 }
 
+function packageNewResolver(route: RouteLocationNormalizedLoaded, t: (k: string) => string): BreadcrumbItemData[] {
+  return [
+    home(t),
+    packagesLink(t),
+    { label: t('packageEdit.newTitle') },
+  ]
+}
+
 function packageEditResolver(route: RouteLocationNormalizedLoaded, t: (k: string) => string): BreadcrumbItemData[] {
   return [
     home(t),
@@ -49,12 +57,10 @@ const resolvers: Record<string, BreadcrumbResolver> = {
     { label: `#${r.params.id}`, dynamic: true },
   ],
 
-  'package-new': (_, t) => [
-    home(t),
-    packagesLink(t),
-    { label: t('packageEdit.newTitle') },
-  ],
+  'package-new-notice': packageNewResolver,
+  'package-new-info': packageNewResolver,
 
+  'package-edit-notice': packageEditResolver,
   'package-edit-info': packageEditResolver,
   'package-edit-gallery': packageEditResolver,
   'package-edit-description': packageEditResolver,

@@ -29,7 +29,7 @@ const router = useRouter()
 const { t, te } = useI18n()
 const { invalidatePackage, invalidatePackageLists, removePackageDetail } = usePackageCacheActions()
 
-const isCreateMode = computed(() => route.name === 'package-new')
+const isCreateMode = computed(() => route.name === 'package-new-info')
 
 const packageId = computed<number | null>(() => {
   if (isCreateMode.value) return null
@@ -218,7 +218,7 @@ async function handleSubmit() {
       const created = await createPackage(payload)
       resetDirty()
       await invalidatePackageLists()
-      if (route.name === 'package-new') {
+      if (route.name === 'package-new-info') {
         await router.replace(`/packages/${created.ID}/edit/info`)
       }
     } else if (currentPkgId) {

@@ -35,7 +35,7 @@ const authStore = useAuthStore()
 const preferences = usePreferencesStore()
 const { setLabel } = useSetBreadcrumbLabel()
 
-const isCreateMode = computed(() => route.name === 'package-new' || route.name === 'package-new-notice')
+const isCreateMode = computed(() => route.name === 'package-new-info' || route.name === 'package-new-notice')
 
 const packageId = computed<number | null>(() => {
   if (isCreateMode.value) return null
@@ -230,7 +230,7 @@ watchEffect(() => {
               :to="isCreateMode ? '/packages/new/info' : `/packages/${packageId}/edit/info`"
               class="w-full px-2.5 py-2 flex items-center gap-2 text-sm transition-colors"
               :class="
-                route.name === 'package-new' || route.name === 'package-edit-info'
+                route.name === 'package-new-info' || route.name === 'package-edit-info'
                   ? 'bg-primary/10 text-primary font-medium'
                   : 'text-foreground/85 hover:bg-muted/80 hover:text-foreground'
               "
